@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RobinPhone — Applehood</title>
+<meta name="description" content="RobinPhone: Applehood's phone. iOS, Memecoin, and the Robinhood Chain, all inside a real phone." />
+<link rel="icon" href="assets/logo.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="stage">
+  <div class="phone" id="phoneEl">
+    <div class="dynamic-island" id="dynamicIsland"></div>
+    <div class="phone-buttons"></div>
+    <div class="phone-edge phone-edge-left" id="edgeLeft" title="Hold the edge to flip the RobinPhone"></div>
+    <div class="phone-edge phone-edge-right" id="edgeRight" title="Hold the edge to flip the RobinPhone"></div>
+
+    <div class="phone-back" id="phoneBack">
+      <div class="cam-bump">
+        <span class="lens lens-1"><span class="lens-glass"></span></span>
+        <span class="lens lens-2"><span class="lens-glass"></span></span>
+        <span class="lens lens-3"><span class="lens-glass"></span></span>
+        <span class="flash-dot"></span>
+        <span class="lidar-dot"></span>
+      </div>
+      <div class="back-branding">
+        <img src="assets/logo.png" alt="" class="back-logo" />
+        <span class="back-wordmark">RobinPhone</span>
+      </div>
+      <span class="back-model">17 Pro Max</span>
+    </div>
+
+    <div class="phone-screen" id="phoneScreen">
+
+      <!-- ===== CONTROL CENTER (swipe down from the top) ===== -->
+      <div class="control-center" id="controlCenter">
+        <div class="cc-handle"></div>
+        <div class="cc-grid">
+          <button class="cc-toggle active" data-toggle="wifi" data-toast="RobinPhone Wi-Fi turned on">
+            <span class="cc-icon">📶</span><span>Wi-Fi</span>
+          </button>
+          <button class="cc-toggle active" data-toggle="bluetooth" data-toast="Bluetooth turned on">
+            <span class="cc-icon">🔵</span><span>Bluetooth</span>
+          </button>
+          <button class="cc-toggle" data-toggle="airplane" data-toast="Airplane mode turned on">
+            <span class="cc-icon">✈️</span><span>Airplane</span>
+          </button>
+          <button class="cc-toggle" data-toggle="flash" id="flashToggle" data-toast="Flashlight turned on">
+            <span class="cc-icon">🔦</span><span>Flashlight</span>
+          </button>
+        </div>
+        <div class="cc-slider-row">
+          <span class="cc-slider-icon">☀️</span>
+          <input type="range" id="brightnessRange" min="35" max="100" value="100" />
+        </div>
+        <button class="cc-shortcut" data-open="memecoin">🐸 Check Memecoin price now</button>
+      </div>
+      <div class="scrim" id="scrim"></div>
+      <div class="flash-overlay" id="flashOverlay"></div>
+
+      <!-- ===== LOCK SCREEN ===== -->
+      <section class="screen lock-screen" data-screen="lock">
+        <div class="status-bar">
+          <span class="js-time">9:41</span>
+          <div class="status-icons"><span>📶</span><span>🛜</span><span>🔋</span></div>
+        </div>
+        <div class="lock-clock">
+          <span class="lock-time js-time-big">9:41</span>
+          <span class="lock-date js-date">Friday, July 17</span>
+        </div>
+        <div class="lock-hint">
+          <img src="assets/logo.png" alt="" class="lock-logo" />
+          <p>Tap to unlock RobinPhone</p>
+        </div>
+        <div class="swipe-up" data-action="unlock">
+          <span class="swipe-bar"></span>
+          <span>swipe up to open</span>
+        </div>
+      </section>
+
+      <!-- ===== HOME SCREEN ===== -->
+      <section class="screen home-screen" data-screen="home" hidden>
+        <div class="status-bar">
+          <span class="js-time">9:41</span>
+          <div class="status-icons"><span>📶</span><span>🛜</span><span>🔋</span></div>
+        </div>
+
+        <div class="os-badge">
+          <img src="assets/logo.png" alt="" />
+          <span>iOS · Applehood Edition</span>
+        </div>
+
+        <div class="widget" id="ethWidget">
+          <div class="widget-top">
+            <span class="widget-name">
+              <svg class="eth-mark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 5 12.2l7 4.1 7-4.1L12 2Z" opacity=".62"/><path fill="currentColor" d="M12 17.8 5 13.6 12 22l7-8.4-7 4.2Z"/></svg>
+              Ethereum
+            </span>
+            <span class="ticker-price js-eth-price">loading…</span>
+          </div>
+          <svg class="widget-chart" viewBox="0 0 200 50" preserveAspectRatio="none">
+            <polyline class="js-eth-chart" points="0,40 20,35 40,38 60,25 80,30 100,15 120,20 140,10 160,18 180,5 200,8" />
+          </svg>
+          <div class="widget-bottom">
+            <span class="widget-change js-eth-change">— waiting for data</span>
+            <a class="widget-source" href="https://coinmarketcap.com/currencies/ethereum/" target="_blank" rel="noopener noreferrer">CoinMarketCap ↗</a>
+          </div>
+        </div>
+
+        <div class="app-grid">
+          <button class="app" data-open="memecoin">
+            <div class="app-icon icon-mee">
+              <svg class="glyph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/><path d="M4.3 8.6a9.1 9.1 0 0 1 5-5.1" stroke="rgba(255,255,255,.32)" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M12 4.7v1.3M12 18v1.3" stroke="rgba(0,0,0,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M15.1 9.4c-.4-1-1.5-1.7-3-1.7-1.8 0-3.2 1-3.2 2.3 0 3.2 6.1 1.6 6.1 4.9 0 1.4-1.5 2.5-3.3 2.5-1.6 0-2.7-.7-3.2-1.8" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div><span>Memecoin</span>
+          </button>
+          <button class="app" data-open="chain">
+            <div class="app-icon icon-chain">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 14.5 14.5 9.5"/><path d="M8 13a4 4 0 0 1 0-6l1.5-1.5a4 4 0 0 1 6 6"/><path d="M16 11a4 4 0 0 1 0 6l-1.5 1.5a4 4 0 0 1-6-6"/></svg>
+            </div><span>RH Chain</span>
+          </button>
+          <button class="app" data-open="wallet">
+            <div class="app-icon icon-wallet">
+              <svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h9A2.5 2.5 0 0 1 18 6.5V8h-1.5A3.5 3.5 0 0 0 13 11.5v1A3.5 3.5 0 0 0 16.5 16H18v1.5A2.5 2.5 0 0 1 15.5 20h-9A2.5 2.5 0 0 1 4 17.5v-11Z"/><path fill="currentColor" d="M16.5 9.5H20a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3.5a2.5 2.5 0 0 1 0-5Z"/><circle cx="16.6" cy="12" r="1" fill="rgba(0,0,0,.4)"/></svg>
+            </div><span>Wallet</span>
+          </button>
+          <button class="app" data-open="swap">
+            <div class="app-icon icon-swap">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg>
+            </div><span>Swap</span>
+          </button>
+          <button class="app" data-open="staking">
+            <div class="app-icon icon-stake">
+              <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C7 11 5 7.5 5 4c4.5 0 7.5 2 7 7Z" fill="currentColor" stroke="none"/><path d="M12 12c3.8-.3 6-2.7 6-6.5-3.6 0-6.4 1.7-6 6.5Z" fill="currentColor" stroke="none"/></svg>
+            </div><span>Staking</span>
+          </button>
+          <button class="app" data-open="community">
+            <div class="app-icon icon-msg">
+              <svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.5c5 0 9 3.4 9 7.6 0 4.2-4 7.6-9 7.6-1 0-1.9-.1-2.8-.4L4 20l1.4-4A7.2 7.2 0 0 1 3 11.1c0-4.2 4-7.6 9-7.6Z"/></svg>
+            </div><span>Community</span>
+          </button>
+          <button class="app" data-open="news">
+            <div class="app-icon icon-news">
+              <svg class="glyph" viewBox="0 0 24 24"><rect x="3.5" y="5" width="12" height="14" rx="1.6" fill="currentColor"/><path d="M15.5 8.2H19a1.5 1.5 0 0 1 1.5 1.5v8a1.8 1.8 0 0 1-1.8 1.8h-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8.4h7M6 11.4h7M6 14.4h4.5" stroke="rgba(0,0,0,.4)" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div><span>News</span>
+          </button>
+          <button class="app" data-open="camera">
+            <div class="app-icon icon-cam">
+              <svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M4 8.2A2 2 0 0 1 6 6.2h1.1a2 2 0 0 0 1.66-.9l.4-.6A2 2 0 0 1 10.83 4h2.34a2 2 0 0 1 1.67.7l.4.6a2 2 0 0 0 1.66.9H18a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.2Z"/><circle cx="12" cy="13" r="3.4" fill="rgba(0,0,0,.4)"/><circle cx="12" cy="13" r="2.1" fill="currentColor"/></svg>
+            </div><span>Camera</span>
+          </button>
+          <button class="app" data-open="games">
+            <div class="app-icon icon-games">
+              <svg class="glyph" viewBox="0 0 24 24"><rect x="2" y="7.5" width="20" height="10" rx="4.5" fill="currentColor"/><path d="M7 10v4M5 12h4" stroke="rgba(0,0,0,.4)" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.3" cy="10.8" r="1.15" fill="rgba(0,0,0,.4)"/><circle cx="18.3" cy="13" r="1.15" fill="rgba(0,0,0,.4)"/></svg>
+            </div><span>Games</span>
+          </button>
+          <button class="app" data-open="settings">
+            <div class="app-icon icon-settings">
+              <svg class="glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm8.4-3.2c0 .5 0 1-.1 1.5l2 1.5-1.9 3.3-2.3-.9c-.8.6-1.7 1.1-2.6 1.4l-.4 2.5H10.9l-.4-2.5c-1-.3-1.8-.8-2.6-1.4l-2.3.9-1.9-3.3 2-1.5c-.1-.5-.1-1-.1-1.5s0-1 .1-1.5l-2-1.5 1.9-3.3 2.3.9c.8-.6 1.7-1.1 2.6-1.4l.4-2.5h2.2l.4 2.5c1 .3 1.8.8 2.6 1.4l2.3-.9 1.9 3.3-2 1.5c.1.5.1 1 .1 1.5Z"/></svg>
+            </div><span>Settings</span>
+          </button>
+          <button class="app" data-open="agent">
+            <div class="app-icon icon-agent">
+              <svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a1 1 0 0 1 1 1v1.06A6.002 6.002 0 0 1 18 10v1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2v.5A2.5 2.5 0 0 1 15.5 20h-7A2.5 2.5 0 0 1 6 17.5V17a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2v-1a6.002 6.002 0 0 1 5-5.94V3a1 1 0 0 1 1-1Z"/><circle cx="9.3" cy="12.5" r="1.5" fill="rgba(0,0,0,.4)"/><circle cx="14.7" cy="12.5" r="1.5" fill="rgba(0,0,0,.4)"/></svg>
+            </div><span>AI Agent</span>
+          </button>
+          <button class="app" id="xAppBtn" data-toast="X link coming soon — hang tight!">
+            <div class="app-icon icon-x">
+              <svg class="glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div><span>X</span>
+          </button>
+          <a class="app" href="https://pons.family/launchpad" target="_blank" rel="noopener noreferrer">
+            <div class="app-icon icon-pons">
+              <img src="assets/pons-logo.jpg" alt="" class="app-icon-img" />
+            </div><span>Pons</span>
+          </a>
+        </div>
+        <p class="rotate-hint">💡 Hold the edge of the RobinPhone and drag to see the back</p>
+
+        <div class="dock">
+          <button class="app-icon icon-mee small" data-open="memecoin"><svg class="glyph" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="currentColor"/><circle cx="12" cy="12" r="9.2" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1"/><path d="M4.3 8.6a9.1 9.1 0 0 1 5-5.1" stroke="rgba(255,255,255,.32)" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M12 4.7v1.3M12 18v1.3" stroke="rgba(0,0,0,.45)" stroke-width="1.6" stroke-linecap="round"/><path d="M15.1 9.4c-.4-1-1.5-1.7-3-1.7-1.8 0-3.2 1-3.2 2.3 0 3.2 6.1 1.6 6.1 4.9 0 1.4-1.5 2.5-3.3 2.5-1.6 0-2.7-.7-3.2-1.8" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+          <button class="app-icon icon-wallet small" data-open="wallet"><svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h9A2.5 2.5 0 0 1 18 6.5V8h-1.5A3.5 3.5 0 0 0 13 11.5v1A3.5 3.5 0 0 0 16.5 16H18v1.5A2.5 2.5 0 0 1 15.5 20h-9A2.5 2.5 0 0 1 4 17.5v-11Z"/><path fill="currentColor" d="M16.5 9.5H20a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3.5a2.5 2.5 0 0 1 0-5Z"/><circle cx="16.6" cy="12" r="1" fill="rgba(0,0,0,.4)"/></svg></button>
+          <button class="app-icon icon-games small" data-open="games"><svg class="glyph" viewBox="0 0 24 24"><rect x="2" y="7.5" width="20" height="10" rx="4.5" fill="currentColor"/><path d="M7 10v4M5 12h4" stroke="rgba(0,0,0,.4)" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.3" cy="10.8" r="1.15" fill="rgba(0,0,0,.4)"/><circle cx="18.3" cy="13" r="1.15" fill="rgba(0,0,0,.4)"/></svg></button>
+          <button class="app-icon icon-settings small" data-open="settings"><svg class="glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm8.4-3.2c0 .5 0 1-.1 1.5l2 1.5-1.9 3.3-2.3-.9c-.8.6-1.7 1.1-2.6 1.4l-.4 2.5H10.9l-.4-2.5c-1-.3-1.8-.8-2.6-1.4l-2.3.9-1.9-3.3 2-1.5c-.1-.5-.1-1-.1-1.5s0-1 .1-1.5l-2-1.5 1.9-3.3 2.3.9c.8-.6 1.7-1.1 2.6-1.4l.4-2.5h2.2l.4 2.5c1 .3 1.8.8 2.6 1.4l2.3-.9 1.9 3.3-2 1.5c.1.5.1 1 .1 1.5Z"/></svg></button>
+        </div>
+
+        <div class="home-indicator"></div>
+      </section>
+
+      <!-- ===== APP: MEMECOIN ===== -->
+      <section class="screen app-screen" data-screen="memecoin" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Memecoin</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="price-block">
+            <span class="price-symbol">ETH · Ethereum</span>
+            <span class="price-big js-eth-price">loading…</span>
+            <span class="price-change js-eth-change">— waiting for data</span>
+          </div>
+          <svg class="big-chart" viewBox="0 0 320 120" preserveAspectRatio="none">
+            <polyline class="js-eth-chart" points="0,90 30,80 60,85 90,60 120,70 150,40 180,50 210,25 240,35 270,15 300,20 320,10" />
+          </svg>
+          <div class="timeframes">
+            <button class="tf active">1D</button>
+            <button class="tf">1W</button>
+            <button class="tf">1M</button>
+            <button class="tf">1Y</button>
+            <button class="tf">ALL</button>
+          </div>
+          <div class="mee-actions">
+            <button class="btn btn-primary wide" id="meeBuyBtn" data-toast="Simulated purchase! Welcome to Applehood 🍏">Buy</button>
+            <button class="btn btn-ghost wide" data-toast="Simulated sale recorded.">Sell</button>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span>Market Cap</span><strong>$4.2M</strong></div>
+            <div class="stat-row"><span>Supply</span><strong>1,000,000,000 MEME</strong></div>
+            <div class="stat-row"><span>Holders</span><strong>18,204</strong></div>
+            <div class="stat-row"><span>Chain</span><strong>Robinhood Chain</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: RH CHAIN ===== -->
+      <section class="screen app-screen" data-screen="chain" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>RH Chain</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="chain-hero">
+            <div class="chain-pulse"></div>
+            <h3>Robinhood Chain</h3>
+            <p>Network active and running smoothly</p>
+          </div>
+          <div class="stat-grid" id="chainStatGrid">
+            <div class="stat-tile"><strong>0.4s</strong><span>Block time</span></div>
+            <div class="stat-tile"><strong>$0.001</strong><span>Avg fee</span></div>
+            <div class="stat-tile"><strong>52,310</strong><span>TPS</span></div>
+            <div class="stat-tile"><strong>99.9%</strong><span>Uptime</span></div>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span>Latest block</span><strong class="js-block">#8,204,115</strong></div>
+            <div class="stat-row"><span>Validators</span><strong>412</strong></div>
+            <div class="stat-row"><span>Native token</span><strong>$MEME</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: WALLET ===== -->
+      <section class="screen app-screen" data-screen="wallet" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Wallet</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="wallet-card">
+            <img src="assets/logo.png" alt="" class="wallet-logo" />
+            <span class="wallet-balance" id="walletBalanceEl">0 MEME</span>
+            <span class="wallet-usd">≈ $53.95 USD</span>
+          </div>
+          <div class="wallet-address" id="walletAddress" data-action="copy">
+            <span>0xAPP1E...H00D42</span>
+            <span class="copy-hint" id="copyHint">tap to copy</span>
+          </div>
+          <div class="mee-actions">
+            <button class="btn btn-primary wide" data-toast="Receiving address ready to use.">Receive</button>
+            <button class="btn btn-ghost wide" data-toast="Simulated send successful.">Send</button>
+          </div>
+          <div class="tx-list">
+            <div class="tx-row"><span>Received</span><strong class="up">+2,000 MEME</strong></div>
+            <div class="tx-row"><span>Staking reward</span><strong class="up">+140 MEME</strong></div>
+            <div class="tx-row"><span>Sent</span><strong class="down">-500 MEME</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: SWAP ===== -->
+      <section class="screen app-screen" data-screen="swap" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Swap</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="swap-box">
+            <div class="swap-row">
+              <span>You pay</span>
+              <div class="swap-token"><span class="dot dot-gray"></span>USDC</div>
+            </div>
+            <input class="swap-input" type="text" inputmode="decimal" value="100" />
+          </div>
+          <div class="swap-divider" data-action="flip">⇅</div>
+          <div class="swap-box">
+            <div class="swap-row">
+              <span>You receive</span>
+              <div class="swap-token"><span class="dot dot-lime"></span>MEME</div>
+            </div>
+            <input class="swap-input" type="text" value="238,095.24" readonly />
+          </div>
+          <button class="btn btn-primary wide" data-toast="Simulated swap complete 🔁">Swap now</button>
+          <p class="swap-note">1 USDC ≈ 2,380.95 MEME · 0.1% fee</p>
+        </div>
+      </section>
+
+      <!-- ===== APP: STAKING ===== -->
+      <section class="screen app-screen" data-screen="staking" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Staking</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="stake-card">
+            <div class="stake-ring">
+              <svg viewBox="0 0 90 90">
+                <circle class="ring-track" cx="45" cy="45" r="38"></circle>
+                <circle class="ring-fill" id="stakeRing" cx="45" cy="45" r="38"></circle>
+              </svg>
+              <span class="stake-apy">18.4%<small>APY</small></span>
+            </div>
+            <p>Stake your MEME and earn rewards directly on the Robinhood Chain.</p>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span>Staked</span><strong>10,000 MEME</strong></div>
+            <div class="stat-row"><span>Rewards</span><strong class="up">+140 MEME</strong></div>
+            <div class="stat-row"><span>Unbonding period</span><strong>7 days</strong></div>
+          </div>
+          <div class="mee-actions">
+            <button class="btn btn-primary wide" id="stakeBtn" data-toast="Simulated staking activated 🌱">Stake</button>
+            <button class="btn btn-ghost wide" data-toast="Simulated unstake requested.">Unstake</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: COMMUNITY ===== -->
+      <section class="screen app-screen" data-screen="community" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Community</span>
+          <span></span>
+        </div>
+        <div class="app-body community-body">
+          <div class="agent-messages" id="communityMessages">
+            <div class="chat-bubble left"><strong>rh_whale.eth</strong><p>anyone else get the RobinPhone airdrop? 🍏</p></div>
+            <div class="chat-bubble right"><strong>you</strong><p>got mine yesterday, the screen is gorgeous</p></div>
+            <div class="chat-bubble left"><strong>meme_max</strong><p>staking paying 18% is insane 🌱</p></div>
+            <div class="chat-bubble right"><strong>you</strong><p>let's go to the moon 🚀</p></div>
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="communityInput" placeholder="Write a message..." />
+          <button id="communitySend">➤</button>
+        </div>
+      </section>
+
+      <!-- ===== APP: NEWS ===== -->
+      <section class="screen app-screen" data-screen="news" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>News</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="news-item">
+            <span class="news-tag">Launch</span>
+            <h4>RobinPhone hits the market with iOS Applehood Edition</h4>
+            <p>Device ships with the Memecoin wallet pre-installed from the factory.</p>
+          </div>
+          <div class="news-item">
+            <span class="news-tag">Network</span>
+            <h4>Robinhood Chain hits a new transaction record</h4>
+            <p>Over 50,000 TPS recorded in the network's latest update.</p>
+          </div>
+          <div class="news-item">
+            <span class="news-tag">Community</span>
+            <h4>MEME staking surpasses 10 million in TVL</h4>
+            <p>Holders move to staking chasing 18% APY rewards.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: CAMERA ===== -->
+      <section class="screen camera-screen" data-screen="camera" hidden>
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas" hidden></canvas>
+
+        <div class="camera-fallback" id="cameraFallback" hidden>
+          <span>📷</span>
+          <p>Couldn't access the camera.<br />Allow access or try on a real phone.</p>
+        </div>
+
+        <div class="camera-frame-overlay">
+          <img src="assets/logo.png" alt="" class="camera-watermark" />
+          <span class="camera-watermark-text">Applehood Cam</span>
+        </div>
+
+        <img class="camera-shot" id="cameraShot" alt="" hidden />
+
+        <div class="camera-controls">
+          <button class="cam-btn" id="flipCamera">🔄</button>
+          <button class="shutter-btn" id="shutterBtn"></button>
+          <button class="cam-btn" id="closeCamera">✕</button>
+        </div>
+        <p class="camera-hint">rotate the phone to landscape (or tap ✕) to exit</p>
+      </section>
+
+      <!-- ===== APP: GAMES HUB ===== -->
+      <section class="screen app-screen" data-screen="games" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Games</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <button class="game-card" data-open="flappy">
+            <div class="game-emoji">🐸</div>
+            <div class="game-info"><strong>Flappy Frog</strong><span>Tap to fly between the green pipes. High score saved on device.</span></div>
+          </button>
+          <button class="game-card" data-open="clicker">
+            <div class="game-emoji">🪙</div>
+            <div class="game-info"><strong>Memecoin Clicker</strong><span>Tap the frog, collect MEME, and buy upgrades.</span></div>
+          </button>
+          <button class="game-card" data-open="snake">
+            <div class="game-emoji">🐍</div>
+            <div class="game-info"><strong>Snake</strong><span>Swipe or use the arrows to eat coins and grow. High score saved on device.</span></div>
+          </button>
+          <button class="game-card" data-open="tetris">
+            <div class="game-emoji">🧱</div>
+            <div class="game-info"><strong>Tetris</strong><span>Fit the pieces and clear lines. High score saved on device.</span></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== APP: FLAPPY FROG ===== -->
+      <section class="screen app-screen game-screen" data-screen="flappy" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-back="games">‹ Games</button>
+          <span>Flappy Frog</span>
+          <span></span>
+        </div>
+        <canvas id="flappyCanvas"></canvas>
+        <div class="game-overlay" id="flappyOverlay">
+          <span style="font-size:2.4rem">🐸</span>
+          <h3>Flappy Frog</h3>
+          <p>Tap the screen or press space to fly.<br />Dodge the green pipes!</p>
+          <button class="btn btn-primary wide" id="flappyStartBtn">Play</button>
+          <span class="game-score-badge" id="flappyBest" hidden></span>
+        </div>
+      </section>
+
+      <!-- ===== APP: MEMECOIN CLICKER ===== -->
+      <section class="screen app-screen" data-screen="clicker" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-back="games">‹ Games</button>
+          <span>Memecoin Clicker</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="clicker-wrap">
+            <div class="clicker-coins"><span id="clickerCoins">0</span> MEME</div>
+            <button class="clicker-btn" id="clickerBtn">🐸</button>
+            <span class="clicker-rate" id="clickerRate">+1 MEME per tap</span>
+          </div>
+          <div class="clicker-upgrade">
+            <div><strong>Golden finger</strong><span>Doubles MEME per tap</span></div>
+            <button id="clickerUpgradeBtn">Buy (50)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== APP: SNAKE ===== -->
+      <section class="screen app-screen game-screen" data-screen="snake" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-back="games">‹ Games</button>
+          <span>Snake</span>
+          <span class="game-live-score" id="snakeLiveScore"></span>
+        </div>
+        <canvas id="snakeCanvas"></canvas>
+        <div class="dpad" id="snakeDpad">
+          <button class="dpad-btn dpad-up" data-dir="up">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="left">◀</button>
+          <button class="dpad-btn dpad-right" data-dir="right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="down">▼</button>
+        </div>
+        <div class="game-overlay" id="snakeOverlay">
+          <span style="font-size:2.4rem">🐍</span>
+          <h3>Snake</h3>
+          <p>Swipe on the screen or use the arrows.<br />Eat the coins and don't hit the wall or yourself!</p>
+          <button class="btn btn-primary wide" id="snakeStartBtn">Play</button>
+          <span class="game-score-badge" id="snakeBest" hidden></span>
+        </div>
+      </section>
+
+      <!-- ===== APP: TETRIS ===== -->
+      <section class="screen app-screen game-screen" data-screen="tetris" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-back="games">‹ Games</button>
+          <span>Tetris</span>
+          <span class="game-live-score" id="tetrisLiveScore"></span>
+        </div>
+        <canvas id="tetrisCanvas"></canvas>
+        <div class="tetris-controls">
+          <button class="tet-btn" id="tetLeft">◀</button>
+          <button class="tet-btn" id="tetRotate">⟳</button>
+          <button class="tet-btn" id="tetRight">▶</button>
+          <button class="tet-btn tet-down" id="tetDown">▼</button>
+        </div>
+        <div class="game-overlay" id="tetrisOverlay">
+          <span style="font-size:2.4rem">🧱</span>
+          <h3>Tetris</h3>
+          <p>Use the buttons or the keyboard arrows.<br />Clear lines to score!</p>
+          <button class="btn btn-primary wide" id="tetrisStartBtn">Play</button>
+          <span class="game-score-badge" id="tetrisBest" hidden></span>
+        </div>
+      </section>
+
+      <!-- ===== APP: SETTINGS ===== -->
+      <section class="screen app-screen" data-screen="settings" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Settings</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="settings-profile">
+            <img src="assets/logo.png" alt="" />
+            <div>
+              <strong>Applehood Account</strong>
+              <span>RobinPhone 15 Green</span>
+            </div>
+          </div>
+          <div class="settings-list">
+            <div class="settings-row"><span>🌙 Dark mode</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="settings-row"><span>🔔 Price notifications</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+            <div class="settings-row"><span>🔒 Face ID</span><label class="switch"><input type="checkbox" /><span class="slider"></span></label></div>
+            <div class="settings-row"><span>📡 Sync with the Chain</span><label class="switch"><input type="checkbox" checked /><span class="slider"></span></label></div>
+          </div>
+          <p class="version-tag">iOS Applehood Edition · v1.0 · Memecoin build</p>
+        </div>
+      </section>
+
+      <!-- ===== APP: AI AGENT ===== -->
+      <section class="screen app-screen" data-screen="agent" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>AI Agent</span>
+          <span></span>
+        </div>
+        <div class="app-body agent-body">
+          <div class="agent-intro">
+            <div class="agent-avatar">
+              <span class="agent-avatar-ring"></span>
+              <svg class="agent-avatar-glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a1 1 0 0 1 1 1v1.06A6.002 6.002 0 0 1 18 10v1a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2v.5A2.5 2.5 0 0 1 15.5 20h-7A2.5 2.5 0 0 1 6 17.5V17a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2v-1a6.002 6.002 0 0 1 5-5.94V3a1 1 0 0 1 1-1Z"/><circle cx="9.3" cy="12.5" r="1.5" fill="rgba(0,0,0,.4)"/><circle cx="14.7" cy="12.5" r="1.5" fill="rgba(0,0,0,.4)"/></svg>
+            </div>
+            <strong>Robin AI</strong>
+            <span>Your Applehood assistant. Ask about the ETH price, staking, the Chain, or your wallet.</span>
+          </div>
+          <div class="agent-messages" id="agentMessages"></div>
+          <div class="agent-chips" id="agentChips">
+            <button class="chip" data-q="What's the ETH price right now?">💰 ETH Price</button>
+            <button class="chip" data-q="How does staking work?">🌱 Staking</button>
+            <button class="chip" data-q="How's the RH Chain doing?">⛓️ Chain Status</button>
+            <button class="chip" data-q="How much do I have in my wallet?">👛 My Wallet</button>
+          </div>
+        </div>
+        <div class="chat-input agent-input">
+          <input type="text" id="agentInput" placeholder="Ask Robin AI something..." />
+          <button id="agentSend">➤</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
