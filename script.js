@@ -35,6 +35,17 @@ function vibrate(ms) {
   navigator.vibrate?.(ms);
 }
 
+const dripSound = document.getElementById("dripSound");
+function playDrip() {
+  if (!dripSound) return;
+  dripSound.currentTime = 0;
+  dripSound.play().catch(() => {});
+}
+
+/* Capture phase so this fires on every tap inside the phone, even when a
+   handler further down calls stopPropagation (games, chat send, etc.) */
+phoneScreen.addEventListener("click", playDrip, true);
+
 /* ===== Basic navigation ===== */
 document.querySelector('[data-action="unlock"]').addEventListener("click", () => showScreen("home"));
 document.querySelector(".lock-screen").addEventListener("click", () => showScreen("home"));
