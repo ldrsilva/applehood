@@ -375,6 +375,83 @@ document.getElementById("dynamicIsland").addEventListener("click", (e) => {
   controlCenter.classList.contains("open") ? closeControlCenter() : openControlCenter();
 });
 
+/* ===== Phone / Calls ===== */
+const CONTACTS = [
+  { name: "Launch", img: "assets/contacts/launch.png" },
+  { name: "CASHCAT", img: "assets/contacts/cashcat.png" },
+  { name: "VISTA", img: "assets/contacts/vista.png" },
+  { name: "FOX", img: "assets/contacts/fox.png" },
+  { name: "WALLET", img: "assets/contacts/wallet.png" },
+  { name: "PONS", img: "assets/contacts/pons.png" },
+  { name: "SAFEMOONPONS", img: "assets/contacts/safemoonpons.png" },
+  { name: "NINEHOOD", img: "assets/contacts/ninehood.png" },
+  { name: "ETH", img: "assets/contacts/eth.png" },
+];
+
+const phoneContactList = document.getElementById("phoneContactList");
+const callAvatar = document.getElementById("callAvatar");
+const callName = document.getElementById("callName");
+const callStatus = document.getElementById("callStatus");
+const hangupBtn = document.getElementById("hangupBtn");
+let callRingTimer = null;
+let callTimer = null;
+let callSeconds = 0;
+
+function formatCallTime(s) {
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m}:${String(sec).padStart(2, "0")}`;
+}
+
+function startCall(contact) {
+  callAvatar.src = contact.img;
+  callName.textContent = contact.name;
+  callStatus.textContent = "Calling…";
+  callStatus.classList.remove("connected");
+  callSeconds = 0;
+  clearTimeout(callRingTimer);
+  clearInterval(callTimer);
+  vibrate([10, 30, 10]);
+  showScreen("calling");
+  callRingTimer = setTimeout(() => {
+    if (currentScreen !== "calling") return;
+    callStatus.textContent = "Connected";
+    callStatus.classList.add("connected");
+    callTimer = setInterval(() => {
+      callSeconds++;
+      callStatus.textContent = formatCallTime(callSeconds);
+    }, 1000);
+  }, 2600);
+}
+
+if (phoneContactList) {
+  CONTACTS.forEach((contact) => {
+    const btn = document.createElement("button");
+    btn.className = "contact-row";
+    btn.innerHTML = `<img src="${contact.img}" alt="" class="contact-avatar" /><span>${contact.name}</span><svg class="glyph call-glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.01z"/></svg>`;
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startCall(contact);
+    });
+    phoneContactList.appendChild(btn);
+  });
+}
+
+if (hangupBtn) {
+  hangupBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    vibrate(15);
+    clearTimeout(callRingTimer);
+    clearInterval(callTimer);
+    showScreen("phone");
+  });
+}
+
+onScreenLeave("calling", () => {
+  clearTimeout(callRingTimer);
+  clearInterval(callTimer);
+});
+
 /* ===== Camera (open on rotate, or via app icon) ===== */
 const cameraVideo = document.getElementById("cameraVideo");
 const cameraFallback = document.getElementById("cameraFallback");

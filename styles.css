@@ -416,6 +416,7 @@ input { font-family: inherit; }
 .icon-x { background: linear-gradient(180deg, #3a3a3a, #050505); }
 .icon-pons { background: #eef2ea; }
 .icon-about { background: linear-gradient(180deg, #ffd76a, #d99b1f); }
+.icon-phone { background: linear-gradient(180deg, #86e85c, #269e3f); }
 .app-icon-img {
   width: 100%;
   height: 100%;
@@ -762,6 +763,72 @@ input { font-family: inherit; }
 .notepad ul { margin: 0 0 10px; padding-left: 20px; }
 .notepad li { font-size: 0.85rem; line-height: 1.6; }
 .notepad strong { color: #7a3f0a; }
+
+/* ===== Phone / Calls ===== */
+.contact-list { display: flex; flex-direction: column; }
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  text-align: left;
+}
+.contact-row:active { background: rgba(255,255,255,0.05); }
+.contact-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #222;
+}
+.contact-row span { flex: 1; font-size: 0.9rem; font-weight: 600; }
+.call-glyph { width: 20px; height: 20px; color: var(--lime); flex-shrink: 0; }
+
+.call-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 24px 50px;
+  background: linear-gradient(180deg, #1c2b18, #05100a);
+}
+.call-info { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 40px; }
+.call-avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #222;
+  box-shadow: 0 0 0 6px rgba(166,226,46,0.12);
+  animation: callPulse 1.6s ease-in-out infinite;
+}
+.call-info h2 { font-size: 1.3rem; }
+.call-info p { color: var(--text-dim); font-size: 0.95rem; }
+.call-info p.connected { color: var(--lime); }
+.call-actions { display: flex; justify-content: center; }
+.call-btn.hangup {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e2604a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(135deg);
+  box-shadow: 0 6px 18px rgba(226,96,74,0.4);
+}
+.call-btn.hangup svg { width: 26px; height: 26px; }
+.call-btn.hangup:active { transform: rotate(135deg) scale(0.9); }
+
+@keyframes callPulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(166,226,46,0.12); }
+  50% { box-shadow: 0 0 0 12px rgba(166,226,46,0.05); }
+}
 
 /* ===== Games hub ===== */
 .game-card {
