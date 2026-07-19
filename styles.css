@@ -406,7 +406,6 @@ input { font-family: inherit; }
 .icon-chain { background: linear-gradient(180deg, #3a4451, #1c2026); }
 .icon-wallet { background: linear-gradient(180deg, #f3d968, #c9a11f); }
 .icon-swap { background: linear-gradient(180deg, #63dcec, #1f95a8); }
-.icon-stake { background: linear-gradient(180deg, #86e85c, #269e3f); }
 .icon-msg { background: linear-gradient(180deg, #5cea8f, #1f9e50); }
 .icon-news { background: linear-gradient(180deg, #f08f5c, #a2461f); }
 .icon-cam { background: linear-gradient(180deg, #6b7580, #33383e); }
@@ -630,17 +629,6 @@ input { font-family: inherit; }
   color: var(--lime);
 }
 .swap-note { text-align: center; color: var(--text-dim); font-size: 0.72rem; }
-
-/* Staking app */
-.stake-card {
-  background: linear-gradient(135deg, rgba(166,226,46,0.16), rgba(111,191,31,0.05));
-  border: 1px solid rgba(166,226,46,0.25);
-  border-radius: 20px;
-  padding: 20px;
-  text-align: center;
-}
-.stake-apy { font-size: 1.8rem; font-weight: 800; color: var(--lime); display: block; margin-bottom: 6px; }
-.stake-card p { color: var(--text-dim); font-size: 0.82rem; }
 
 /* Community app */
 .chat-bubble {
@@ -1236,21 +1224,6 @@ input { font-family: inherit; }
   100% { transform: translate(var(--dx), -80px) scale(1) rotate(200deg); opacity: 0; }
 }
 
-.reward-float {
-  position: fixed;
-  pointer-events: none;
-  z-index: 600;
-  color: var(--lime);
-  font-weight: 800;
-  font-size: 0.95rem;
-  text-shadow: 0 0 10px rgba(166,226,46,0.6);
-  animation: rewardFloat 1.1s ease-out forwards;
-}
-@keyframes rewardFloat {
-  0% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(-46px); opacity: 0; }
-}
-
 /* ===== Chain stats: staggered pop + block pulse ===== */
 .stat-tile {
   animation: tilePop 0.42s cubic-bezier(.2,.9,.25,1) backwards;
@@ -1284,38 +1257,6 @@ input { font-family: inherit; }
 .copy-hint.copied { color: var(--lime); font-weight: 700; animation: copyPop 0.35s ease; }
 @keyframes copyPop { 0% { transform: scale(0.85); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
 .wallet-address.copied { border-color: rgba(166,226,46,0.4); background: rgba(166,226,46,0.08); }
-
-/* ===== Staking APY ring ===== */
-.stake-card { position: relative; }
-.stake-ring { position: relative; width: 92px; height: 92px; margin: 0 auto 8px; }
-.stake-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring-track, .ring-fill {
-  fill: none;
-  stroke-width: 7;
-}
-.ring-track { stroke: rgba(255,255,255,0.1); }
-.ring-fill {
-  stroke: var(--lime);
-  stroke-linecap: round;
-  stroke-dasharray: 238.76;
-  stroke-dashoffset: 238.76;
-  filter: drop-shadow(0 0 6px rgba(166,226,46,0.55));
-  transition: stroke-dashoffset 1.1s cubic-bezier(.2,.9,.25,1);
-}
-.stake-apy {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--lime);
-}
-.stake-apy small { font-size: 0.55rem; color: var(--text-dim); font-weight: 700; letter-spacing: 0.05em; }
-.stake-btn-pulse { animation: stakePulse 0.5s ease; }
-@keyframes stakePulse { 0%,100% { transform: scale(1); } 40% { transform: scale(0.95); } 70% { transform: scale(1.03); } }
 
 /* ===== Swap flip ===== */
 .swap-divider { transition: transform 0.4s cubic-bezier(.3,1.4,.4,1); }

@@ -210,16 +210,6 @@ function spawnCoins(x, y) {
   }
 }
 
-function spawnReward(x, y, text) {
-  const el = document.createElement("span");
-  el.className = "reward-float";
-  el.textContent = text;
-  el.style.left = x + "px";
-  el.style.top = y + "px";
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1150);
-}
-
 const meeBuyBtn = document.getElementById("meeBuyBtn");
 if (meeBuyBtn) {
   meeBuyBtn.addEventListener("click", () => {
@@ -228,30 +218,6 @@ if (meeBuyBtn) {
     vibrate([10, 30, 10]);
   });
 }
-
-const stakeBtn = document.getElementById("stakeBtn");
-if (stakeBtn) {
-  stakeBtn.addEventListener("click", () => {
-    const r = stakeBtn.getBoundingClientRect();
-    spawnReward(r.left + r.width / 2 - 30, r.top, "+140 MEME 🌱");
-    stakeBtn.classList.remove("stake-btn-pulse");
-    void stakeBtn.offsetWidth;
-    stakeBtn.classList.add("stake-btn-pulse");
-    vibrate([10, 30, 10]);
-  });
-}
-
-/* Staking APY ring fills in every time the screen is opened */
-const stakeRing = document.getElementById("stakeRing");
-onScreenEnter("staking", () => {
-  if (!stakeRing) return;
-  const circumference = 2 * Math.PI * 38;
-  const apy = 0.184;
-  stakeRing.style.strokeDasharray = String(circumference);
-  stakeRing.style.strokeDashoffset = String(circumference);
-  void stakeRing.getBoundingClientRect();
-  stakeRing.style.strokeDashoffset = String(circumference * (1 - apy));
-});
 
 /* ===== Wallet: balance counts up each time you open the app ===== */
 const walletBalanceEl = document.getElementById("walletBalanceEl");
@@ -1309,7 +1275,7 @@ function agentAnswer(question) {
       : "Still loading the real-time ETH price, ask again in a few seconds!";
   }
   if (/stak/.test(q)) {
-    return "RobinPhone staking pays 18.4% APY, with a 7-day unbonding period. You can activate it right in the Staking app 🌱";
+    return "RobinPhone staking pays 18.4% APY, with a 7-day unbonding period 🌱";
   }
   if (/(chain|network|tps|block)/.test(q)) {
     return "The Robinhood Chain is running with a block every 0.4s, average fee of $0.001, and over 50k TPS. All green here ⛓️";
