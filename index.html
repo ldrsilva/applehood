@@ -177,6 +177,11 @@
               <svg class="glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm1.1 15.6h-2.2v-2.2h2.2v2.2Zm2.28-8.51c-.5.73-.98 1-1.5 1.32-.6.37-1 .64-1 1.29v.6h-1.8v-.68c0-1.15.6-1.72 1.28-2.16.55-.36.9-.62.9-1.16 0-.73-.6-1.2-1.42-1.2-.86 0-1.46.42-1.9 1.12l-1.4-.9c.65-1.06 1.78-1.82 3.34-1.82 1.86 0 3.24 1.06 3.24 2.66 0 .74-.24 1.28-.74 1.93Z"/></svg>
             </div><span>About</span>
           </button>
+          <button class="app" data-open="rewards">
+            <div class="app-icon icon-rewards">
+              <svg class="glyph" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.4 8.2 21 9.3l-5 4.6 1.3 6.6L12 17.3l-5.3 3.2 1.3-6.6-5-4.6 6.6-1.1L12 2Z"/></svg>
+            </div><span>Rewards</span>
+          </button>
         </div>
         <p class="rotate-hint">💡 Hold the edge of the RobinPhone and drag to see the back</p>
 
@@ -411,6 +416,21 @@
         </div>
       </section>
 
+      <!-- ===== APP: REWARDS ===== -->
+      <section class="screen app-screen" data-screen="rewards" hidden>
+        <div class="app-header">
+          <button class="back-btn" data-action="home">‹ Home</button>
+          <span>Rewards</span>
+          <span></span>
+        </div>
+        <div class="app-body">
+          <div class="coming-soon">
+            <span class="coming-soon-icon">🎁</span>
+            <h3>Rewards coming soon</h3>
+          </div>
+        </div>
+      </section>
+
       <!-- ===== APP: CAMERA ===== -->
       <section class="screen camera-screen" data-screen="camera" hidden>
         <video id="cameraVideo" autoplay playsinline muted></video>
@@ -475,7 +495,7 @@
           <span style="font-size:2.4rem">🐸</span>
           <h3>Flappy Frog</h3>
           <p>Tap the screen or press space to fly.<br />Dodge the green pipes!</p>
-          <button class="btn btn-primary wide" id="flappyStartBtn">Play</button>
+          <button class="btn btn-primary" id="flappyStartBtn">Play</button>
           <span class="game-score-badge" id="flappyBest" hidden></span>
         </div>
       </section>
@@ -518,7 +538,7 @@
           <span style="font-size:2.4rem">🐍</span>
           <h3>Snake</h3>
           <p>Swipe on the screen or use the arrows.<br />Eat the coins and don't hit the wall or yourself!</p>
-          <button class="btn btn-primary wide" id="snakeStartBtn">Play</button>
+          <button class="btn btn-primary" id="snakeStartBtn">Play</button>
           <span class="game-score-badge" id="snakeBest" hidden></span>
         </div>
       </section>
@@ -541,7 +561,7 @@
           <span style="font-size:2.4rem">🧱</span>
           <h3>Tetris</h3>
           <p>Use the buttons or the keyboard arrows.<br />Clear lines to score!</p>
-          <button class="btn btn-primary wide" id="tetrisStartBtn">Play</button>
+          <button class="btn btn-primary" id="tetrisStartBtn">Play</button>
           <span class="game-score-badge" id="tetrisBest" hidden></span>
         </div>
       </section>

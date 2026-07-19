@@ -907,6 +907,7 @@ let tetrisBest = Number(localStorage.getItem("applehood_tetris_best") || 0);
 let tetrisTimer = null;
 let tetrisCell = 16;
 let tetrisOffsetX = 0;
+let tetrisOffsetY = 0;
 let tetrisBoard = [];
 let tetrisScore = 0;
 let tetrisLines = 0;
@@ -947,12 +948,16 @@ function tetCollide(cells, offX, offY) {
   return false;
 }
 
+const TET_HEADER_CLEARANCE = 64;
+
 function tetSize() {
   const rect = tetrisCanvas.getBoundingClientRect();
   tetrisCanvas.width = rect.width;
   tetrisCanvas.height = rect.height;
-  tetrisCell = Math.floor(Math.min(tetrisCanvas.width / TET_COLS, tetrisCanvas.height / TET_ROWS));
+  const usableH = tetrisCanvas.height - TET_HEADER_CLEARANCE;
+  tetrisCell = Math.floor(Math.min(tetrisCanvas.width / TET_COLS, usableH / TET_ROWS));
   tetrisOffsetX = (tetrisCanvas.width - tetrisCell * TET_COLS) / 2;
+  tetrisOffsetY = TET_HEADER_CLEARANCE + Math.max(0, (usableH - tetrisCell * TET_ROWS) / 2);
 }
 
 function tetResetBoard() {
@@ -980,17 +985,17 @@ function tetDraw() {
 
   const boardW = tetrisCell * TET_COLS, boardH = tetrisCell * TET_ROWS;
   tetrisCtx.strokeStyle = "rgba(255,255,255,0.06)";
-  tetrisCtx.strokeRect(tetrisOffsetX, 0, boardW, boardH);
+  tetrisCtx.strokeRect(tetrisOffsetX, tetrisOffsetY, boardW, boardH);
   for (let x = 1; x < TET_COLS; x++) {
     tetrisCtx.beginPath();
-    tetrisCtx.moveTo(tetrisOffsetX + x * tetrisCell, 0);
-    tetrisCtx.lineTo(tetrisOffsetX + x * tetrisCell, boardH);
+    tetrisCtx.moveTo(tetrisOffsetX + x * tetrisCell, tetrisOffsetY);
+    tetrisCtx.lineTo(tetrisOffsetX + x * tetrisCell, tetrisOffsetY + boardH);
     tetrisCtx.strokeStyle = "rgba(255,255,255,0.04)";
     tetrisCtx.stroke();
   }
 
   const drawCell = (bx, by, color) => {
-    const px = tetrisOffsetX + bx * tetrisCell, py = by * tetrisCell;
+    const px = tetrisOffsetX + bx * tetrisCell, py = tetrisOffsetY + by * tetrisCell;
     tetrisCtx.fillStyle = color;
     tetrisCtx.beginPath();
     tetrisCtx.roundRect(px + 1, py + 1, tetrisCell - 2, tetrisCell - 2, 3);
@@ -1011,7 +1016,7 @@ function tetDraw() {
 
   if (tetrisNextKey) {
     const def = TETROMINOES[tetrisNextKey];
-    const nx = w - 58, ny = 14;
+    const nx = w - 58, ny = TET_HEADER_CLEARANCE + 14;
     tetrisCtx.fillStyle = "rgba(255,255,255,0.06)";
     tetrisCtx.beginPath();
     tetrisCtx.roundRect(nx - 6, ny - 6, 52, 44, 8);
