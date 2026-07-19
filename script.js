@@ -263,6 +263,24 @@ if (blockEl) {
   }, 2500);
 }
 
+/* ===== Dark mode toggle (Settings) ===== */
+const darkModeToggle = document.getElementById("darkModeToggle");
+function applyTheme(isDark) {
+  phoneScreen.classList.toggle("light-mode", !isDark);
+}
+if (darkModeToggle) {
+  const savedTheme = localStorage.getItem("applehood_theme");
+  const isDark = savedTheme !== "light";
+  darkModeToggle.checked = isDark;
+  applyTheme(isDark);
+  darkModeToggle.addEventListener("change", () => {
+    vibrate(10);
+    applyTheme(darkModeToggle.checked);
+    localStorage.setItem("applehood_theme", darkModeToggle.checked ? "dark" : "light");
+    showToast(darkModeToggle.checked ? "Dark mode on" : "Light mode on");
+  });
+}
+
 /* ===== Control Center (swipe down from top) ===== */
 function openControlCenter() {
   controlCenter.classList.add("open");

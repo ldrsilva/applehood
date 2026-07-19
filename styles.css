@@ -246,7 +246,21 @@ input { font-family: inherit; }
 
 .app-screen {
   background: linear-gradient(180deg, #0a140a 0%, #050805 100%);
+  color: var(--text);
   animation: slideIn 0.32s cubic-bezier(.2,.9,.25,1);
+}
+
+/* Light mode re-themes app content (Settings, Wallet, Chain, chats, etc.)
+   Home/lock stay on their dark wallpaper look, same as a phone's lock
+   screen background not following the system light/dark switch. */
+.light-mode .app-screen {
+  --text: #16240d;
+  --text-dim: #5a655e;
+  --surface: rgba(10,30,10,0.05);
+  --surface-2: rgba(10,30,10,0.09);
+  --border: rgba(10,30,10,0.14);
+  --lime: #4f8a12;
+  background: linear-gradient(180deg, #f5f9f0 0%, #e7f0de 100%);
 }
 
 @keyframes slideIn {
@@ -760,11 +774,11 @@ input { font-family: inherit; }
   gap: 12px;
   width: 100%;
   padding: 10px 4px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid var(--border);
   color: var(--text);
   text-align: left;
 }
-.contact-row:active { background: rgba(255,255,255,0.05); }
+.contact-row:active { background: var(--surface-2); }
 .contact-avatar {
   width: 44px;
   height: 44px;
